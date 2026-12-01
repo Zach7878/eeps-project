@@ -765,6 +765,12 @@ function updateHoverCoordinates(clientX, clientY) {
 }
 
 function positionLocationInfo(element) {
+  if (window.matchMedia("(max-width: 600px)").matches) {
+    element.style.removeProperty("left");
+    element.style.removeProperty("width");
+    return;
+  }
+
   const contentBounds = globeContent.getBoundingClientRect();
   const globeBounds = globe.getBoundingClientRect();
   const globeRight = globeBounds.left + globeBounds.width * 0.93;
@@ -778,6 +784,13 @@ function positionLocationInfo(element) {
 }
 
 function positionLocationImage(element) {
+  if (window.matchMedia("(max-width: 600px)").matches) {
+    element.style.removeProperty("left");
+    element.style.removeProperty("width");
+    element.classList.remove("globe-image-panel-centered");
+    return;
+  }
+
   const contentBounds = globeContent.getBoundingClientRect();
   const globeBounds = globe.getBoundingClientRect();
   const globeLeft = globeBounds.left + globeBounds.width * 0.07;
