@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio | Voice on Titan</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="sound.html">Sound</a>
+      <a class="nav-link" href="studio.html" aria-current="page">Studio</a>
+      <a class="nav-link" href="physics.html">Physics</a>
+      <a class="nav-link" href="globe.html">Globe</a>
+    </nav>
+
+    <div class="sky" aria-hidden="true"></div>
+
+    <main>
+      <section class="panel studio-panel" id="lab">
+        <p class="eyebrow">Studio</p>
+        <h1 class="studio-title">Record, then compare Earth and Titan</h1>
+        <p class="lede">
+          Record your voice, or play a sample. Mixed tracks (orchestra, pop)
+          use the same pitch and muffle as your voice. The flute drops further;
+          the violins keep their pitch.
+        </p>
+
+        <div class="viz">
+          <canvas id="wave" width="640" height="120" aria-hidden="true"></canvas>
+          <p id="status" class="status">Ready when you are.</p>
+        </div>
+
+        <div class="controls">
+          <button id="recordBtn" type="button" class="btn primary">
+            Record
+          </button>
+          <button id="playEarthBtn" type="button" class="btn" disabled>
+            Play on Earth
+          </button>
+          <button id="playTitanBtn" type="button" class="btn titan" disabled>
+            Play on Titan
+          </button>
+          <button id="stopBtn" type="button" class="btn ghost" disabled>
+            Stop
+          </button>
+        </div>
+
+        <section class="sample">
+          <h2>Sample tracks</h2>
+          <p class="sample-name">
+            Pause and stop apply to whichever track is playing.
+          </p>
+          <div id="sampleList" class="sample-list"></div>
+          <div class="controls">
+            <button id="pauseSampleBtn" type="button" class="btn ghost" disabled>
+              Pause
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <aside class="studio-footnote">
+        <p>
+          <strong>Limitations:</strong> This is a simplified model of how sound
+          might behave on Titan. Actual sound depends on factors like wind,
+          temperature, and atmospheric composition; the browser’s pitch shifts
+          and audio filters cannot reproduce Titan’s atmosphere perfectly.
+        </p>
+      </aside>
+    </main>
+
+    <script src="constants.js"></script>
+    <script src="about.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sound | Voice on Titan</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="nav-link" href="index.html">Home</a>
+      <a class="nav-link" href="sound.html" aria-current="page">Sound</a>
+      <a class="nav-link" href="studio.html">Studio</a>
+      <a class="nav-link" href="physics.html">Physics</a>
+      <a class="nav-link" href="globe.html">Globe</a>
+    </nav>
+
+    <div class="sky" aria-hidden="true"></div>
+
+    <header class="about">
+      <section class="hero">
+        <h1>How would things sound on Titan?</h1>
+        <p class="lede hero-lede">
+          Titan has a thick, nitrogen-rich atmosphere with methane, where sound travels differently than it does on Earth. Scroll to explore how these differences affect the sounds you hear, then try your own voice on Titan.
+        </p>
+      </section>
+
+      <section class="chapter" data-reveal>
+        <p class="eyebrow">The world</p>
+        <h2>Exploring Titan’s Strange Atmosphere</h2>
+        <p>
+          In 2005, the Huygens probe dropped through Titan’s haze and landed in
+          a floodplain of icy gravel. The air it fell through was mostly
+          nitrogen, with methane mixed in, at about <strong>1.45 bar</strong> (denser than Earth’s) and a surface temperature near
+          <strong>−179°C</strong>.
+        </p>
+        <p>
+          These conditions are rare: the extreme cold and dense atmosphere both affect how sound travels in Titan.
+        </p>
+        <dl class="stats">
+          <div>
+            <dt>Temperature</dt>
+            <dd>−179°C</dd>
+          </div>
+          <div>
+            <dt>Surface pressure</dt>
+            <dd>1.45 bar</dd>
+          </div>
+          <div>
+            <dt>Air</dt>
+            <dd>N<sub>2</sub> + CH<sub>4</sub></dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="chapter" data-reveal>
+        <p class="eyebrow">Speed of sound</p>
+        <h2>Sound is slower in the cold</h2>
+        <p>
+          On Earth, sound travels at about 343 meters per second. On Titan, it travels at about 194 m/s.
+        </p>
+        <div class="speed-grid">
+          <article class="speed-card earth">
+            <p class="speed-place">Earth</p>
+            <p class="speed-value">343<span>m/s</span></p>
+            <p class="speed-note">Warm nitrogen–oxygen air</p>
+          </article>
+          <article class="speed-card titan-card">
+            <p class="speed-place">Titan</p>
+            <p class="speed-value">194<span>m/s</span></p>
+            <p class="speed-note">Cold, dense nitrogen–methane</p>
+          </article>
+        </div>
+      </section>
+
+     
+
+      <section class="chapter" data-reveal>
+        <p class="eyebrow">Instruments</p>
+        <h2>A flute falls. A violin does not.</h2>
+        <p>
+          Pitch on Titan depends on what is actually vibrating. For air column instruments like the flute, organ, and trumpet, the note is set by how fast sound
+          travels inside the tube, so on Titan it plays around
+          <strong>10 semitones lower</strong> (about 57% of Earth pitch).
+          Strings, piano, and drums are solid things (wood, metal, skin)
+          so they keep their Earth pitch. What changes is the air around them:
+          the same stroke would sound thicker, a little louder, and slightly darker.
+        </p>
+
+        <div class="instrument-grid">
+          <article class="speed-card">
+            <p class="speed-place">Air column</p>
+            <p class="speed-value">↓ pitch</p>
+            <p class="speed-note">Flute, clarinet, trumpet, organ</p>
+          </article>
+          <article class="speed-card titan-card">
+            <p class="speed-place">Solid vibrator</p>
+            <p class="speed-value">same pitch</p>
+            <p class="speed-note">Violin, guitar, piano, drums</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="chapter" data-reveal>
+        <p class="eyebrow">Tone</p>
+        <h2>Titan's Muffled Sound</h2>
+        <p>
+          Density does more than slow the wave. High frequencies scatter and
+          damp more readily in Titan’s heavy nitrogen–methane mix, so the
+          sound arrives muffled. To reproduce this, we made the sound more muffled by using audio filters that reduce high-pitched sounds and boost lower frequencies.
+        </p>
+        <div class="spectrum" id="spectrum" aria-hidden="true"></div>
+        <p class="spectrum-caption">
+          High frequencies fade first. What remains is the muffled Titan tone.
+        </p>
+      </section>
+
+      <section class="chapter studio-invitation" data-reveal>
+        <h2>Want to hear it for yourself?</h2>
+        <p>Try your voice or a sample track in the Studio.</p>
+        <a class="btn primary" href="studio.html">Go to the Studio</a>
+      </section>
+
+    </header>
+
+    <script src="constants.js"></script>
+    <script src="about.js"></script>
+  </body>
+</html>

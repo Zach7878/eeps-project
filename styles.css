@@ -1,5 +1,5 @@
 :root {
-  --bg: #140c08;
+  --bg: #000000;
   --panel: rgba(28, 16, 10, 0.78);
   --text: #f4e6d4;
   --muted: #c4a888;
@@ -25,10 +25,7 @@ body {
 body {
   font-family: Georgia, "Times New Roman", serif;
   color: var(--text);
-  background:
-    radial-gradient(1200px 700px at 70% -10%, #6a3a18 0%, transparent 55%),
-    radial-gradient(900px 600px at 10% 110%, #3a2218 0%, transparent 50%),
-    var(--bg);
+  background-color: var(--bg);
   overflow-x: hidden;
 }
 
@@ -49,8 +46,9 @@ body {
   position: relative;
   z-index: 2;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.25rem 0.5rem;
   padding: 1rem 1rem 0;
   font-family: system-ui, sans-serif;
 }
@@ -68,6 +66,166 @@ body {
   border-color: var(--line);
   color: var(--text);
   background: rgba(28, 16, 10, 0.55);
+}
+
+.home-main {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 3rem, 68rem);
+  margin: 0 auto;
+  padding: clamp(3rem, 8vh, 6rem) 0 5rem;
+}
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0 4.5rem;
+}
+
+.home-hero-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 46rem;
+}
+
+.home-hero-art {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+
+.home-hero-art img {
+  display: block;
+  width: min(100%, 28rem);
+  height: auto;
+  filter: drop-shadow(0 1.5rem 2rem rgba(0, 0, 0, 0.4));
+}
+
+.home-hero h1 {
+  margin: 0;
+  font-size: clamp(4.5rem, 13vw, 10rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+}
+
+.home-hero h1 span {
+  color: #f0a366;
+}
+
+.home-lede {
+  max-width: 38rem;
+  margin: 1.5rem 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.6;
+}
+
+.home-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font: 0.78rem system-ui, sans-serif;
+}
+
+.home-facts span {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(28, 16, 10, 0.6);
+  color: var(--muted);
+}
+
+.home-facts strong {
+  margin-right: 0.3rem;
+  color: var(--text);
+}
+
+.home-section-heading {
+  margin-bottom: 1.25rem;
+}
+
+.home-section-heading .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.home-section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  font-weight: 500;
+}
+
+.home-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.home-card {
+  display: flex;
+  min-height: 13rem;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(196, 92, 40, 0.18), transparent 55%),
+    rgba(22, 12, 8, 0.76);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.home-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(224, 122, 58, 0.7);
+}
+
+.home-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.home-card-index {
+  color: var(--accent);
+  font: 0.68rem system-ui, sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.home-card-title {
+  margin-top: 1.1rem;
+  font-size: 1.75rem;
+}
+
+.home-card-description {
+  max-width: 28rem;
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.home-card-link {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 1.2rem;
+  color: #f0a366;
+  font: 0.8rem system-ui, sans-serif;
+}
+
+.home-card-link span {
+  font-size: 1.25rem;
+  transition: transform 160ms ease;
+}
+
+.home-card:hover .home-card-link span {
+  transform: translateX(4px);
 }
 
 .globe-page {
@@ -457,115 +615,32 @@ body {
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-}
-
-.haze {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(210, 120, 50, 0.18),
-    rgba(20, 10, 6, 0.35)
-  );
-}
-
-.saturn {
-  position: fixed;
-  top: -4rem;
-  right: -3rem;
-  width: 18rem;
-  height: 18rem;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #f0d2a0, #c48a48 45%, #6a4020);
-  box-shadow: 0 0 80px rgba(226, 150, 70, 0.35);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
-.saturn::after {
-  content: "";
-  position: absolute;
-  left: -30%;
-  top: 46%;
-  width: 160%;
-  height: 1.4rem;
-  border-radius: 50%;
-  border: 10px solid rgba(230, 190, 130, 0.45);
-  border-left-color: transparent;
-  border-right-color: transparent;
-  transform: rotate(-18deg);
-}
-
-.titan-moon {
-  position: absolute;
-  left: -6rem;
-  bottom: 8%;
-  width: 22rem;
-  height: 22rem;
-  border-radius: 50%;
   background:
-    radial-gradient(circle at 38% 32%, #f0c090, #c45c28 42%, #5a2814 78%, #1a0c08);
-  box-shadow:
-    0 0 120px rgba(226, 120, 50, 0.28),
-    inset -2rem 0 3rem rgba(80, 40, 20, 0.35);
-  opacity: 0.42;
-}
-
-.titan-moon::before {
-  content: "";
-  position: absolute;
-  inset: 12% -8%;
-  border-radius: 50%;
-  background: linear-gradient(
-    100deg,
-    transparent 30%,
-    rgba(255, 190, 120, 0.18) 48%,
-    transparent 62%
-  );
-  filter: blur(8px);
-}
-
-.cloud {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(28px);
-  opacity: 0.28;
-  background: rgba(232, 168, 110, 0.45);
-}
-
-.cloud.c1 {
-  width: 18rem;
-  height: 6rem;
-  top: 18%;
-  left: 8%;
-  animation: drift 28s ease-in-out infinite;
-}
-
-.cloud.c2 {
-  width: 24rem;
-  height: 7rem;
-  top: 48%;
-  right: 4%;
-  animation: drift 36s ease-in-out infinite reverse;
-}
-
-.cloud.c3 {
-  width: 14rem;
-  height: 5rem;
-  bottom: 12%;
-  left: 38%;
-  animation: drift 22s ease-in-out infinite;
-}
-
-@keyframes drift {
-  0%,
-  100% {
-    translate: 0 0;
-  }
-  50% {
-    translate: 40px -18px;
-  }
+    radial-gradient(1px 1px at 8% 14%, rgba(226, 236, 255, 0.78) 50%, transparent 100%),
+    radial-gradient(1px 1px at 18% 62%, rgba(226, 236, 255, 0.55) 50%, transparent 100%),
+    radial-gradient(1px 1px at 29% 27%, rgba(226, 236, 255, 0.68) 50%, transparent 100%),
+    radial-gradient(1px 1px at 39% 83%, rgba(226, 236, 255, 0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 51% 12%, rgba(226, 236, 255, 0.66) 50%, transparent 100%),
+    radial-gradient(1px 1px at 63% 55%, rgba(226, 236, 255, 0.58) 50%, transparent 100%),
+    radial-gradient(1px 1px at 75% 21%, rgba(226, 236, 255, 0.72) 50%, transparent 100%),
+    radial-gradient(1px 1px at 88% 43%, rgba(226, 236, 255, 0.54) 50%, transparent 100%),
+    radial-gradient(1px 1px at 94% 78%, rgba(226, 236, 255, 0.68) 50%, transparent 100%),
+    radial-gradient(1px 1px at 5% 48%, rgba(226, 236, 255, 0.62) 50%, transparent 100%),
+    radial-gradient(1px 1px at 23% 5%, rgba(226, 236, 255, 0.58) 50%, transparent 100%),
+    radial-gradient(1px 1px at 26% 74%, rgba(226, 236, 255, 0.66) 50%, transparent 100%),
+    radial-gradient(1px 1px at 34% 15%, rgba(226, 236, 255, 0.54) 50%, transparent 100%),
+    radial-gradient(1px 1px at 46% 41%, rgba(226, 236, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1px 1px at 56% 90%, rgba(226, 236, 255, 0.6) 50%, transparent 100%),
+    radial-gradient(1px 1px at 69% 7%, rgba(226, 236, 255, 0.68) 50%, transparent 100%),
+    radial-gradient(1px 1px at 71% 38%, rgba(226, 236, 255, 0.56) 50%, transparent 100%),
+    radial-gradient(1px 1px at 77% 60%, rgba(226, 236, 255, 0.64) 50%, transparent 100%),
+    radial-gradient(1px 1px at 90% 15%, rgba(226, 236, 255, 0.58) 50%, transparent 100%),
+    radial-gradient(1px 1px at 3% 92%, rgba(226, 236, 255, 0.7) 50%, transparent 100%),
+    radial-gradient(1px 1px at 48% 64%, rgba(226, 236, 255, 0.6) 50%, transparent 100%),
+    radial-gradient(2px 2px at 14% 38%, rgba(244, 223, 190, 0.78) 50%, transparent 100%),
+    radial-gradient(2px 2px at 33% 55%, rgba(226, 236, 255, 0.72) 50%, transparent 100%),
+    radial-gradient(2px 2px at 58% 76%, rgba(244, 223, 190, 0.68) 50%, transparent 100%),
+    radial-gradient(2px 2px at 81% 87%, rgba(226, 236, 255, 0.7) 50%, transparent 100%);
 }
 
 .about {
@@ -577,16 +652,19 @@ body {
 }
 
 .hero {
-  min-height: 100vh;
+  min-height: calc(100svh - 7rem);
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   padding: 4rem 0 3rem;
+  text-align: center;
 }
 
 .hero h1 {
   font-size: clamp(2.4rem, 8vw, 4.2rem);
   max-width: 14ch;
+  color: #f0a366;
 }
 
 .hero-lede {
@@ -833,6 +911,11 @@ body {
   text-decoration: none;
 }
 
+.studio-invitation .btn {
+  display: inline-block;
+  text-decoration: none;
+}
+
 a.btn {
   text-decoration: none;
 }
@@ -859,6 +942,29 @@ a.btn {
   border-radius: 1.25rem;
   backdrop-filter: blur(10px);
   scroll-margin-top: 1.5rem;
+}
+
+.studio-panel {
+  margin-bottom: 1rem;
+  background: rgba(22, 12, 8, 0.68);
+}
+
+.studio-footnote {
+  max-width: 40rem;
+  margin: 0 auto 3rem;
+  padding: 0 1.5rem;
+  color: var(--muted);
+  font: 0.78rem/1.5 system-ui, sans-serif;
+}
+
+.studio-footnote p {
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.studio-footnote strong {
+  color: var(--accent);
 }
 
 .eyebrow {
@@ -1000,7 +1106,229 @@ canvas {
   margin-bottom: 0;
 }
 
+.physics-page {
+  width: min(100% - 3rem, 76rem);
+  max-width: 76rem;
+  padding-bottom: 5rem;
+}
+
+.physics-heading {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 9vh, 6rem) 0 2.5rem;
+  text-align: center;
+}
+
+.physics-title {
+  color: #f0a366;
+  font-size: clamp(2.4rem, 7vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.physics-intro {
+  max-width: 42rem;
+  margin: 1rem auto 0;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 2.4vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.gravity-experiment {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(224, 122, 58, 0.12), transparent 58%),
+    rgba(13, 9, 7, 0.86);
+  box-shadow: 0 1.5rem 5rem rgba(0, 0, 0, 0.28);
+}
+
+.gravity-experiment-heading,
+.gravity-world-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.gravity-experiment-heading {
+  margin-bottom: 1.5rem;
+}
+
+.gravity-experiment-heading .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.gravity-experiment-heading h2 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 500;
+}
+
+.gravity-replay {
+  flex: 0 0 auto;
+}
+
+.gravity-worlds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.gravity-world {
+  min-width: 0;
+  overflow: hidden;
+  padding: 1rem;
+  border: 1px solid rgba(133, 180, 214, 0.3);
+  border-radius: 1.15rem;
+  background: linear-gradient(155deg, rgba(28, 52, 72, 0.6), rgba(11, 17, 21, 0.9) 72%);
+}
+
+.titan-world {
+  border-color: rgba(224, 144, 88, 0.36);
+  background: linear-gradient(155deg, rgba(93, 49, 28, 0.62), rgba(24, 15, 11, 0.94) 72%);
+}
+
+.gravity-world-heading {
+  min-height: 3.2rem;
+  margin-bottom: 0.7rem;
+}
+
+.gravity-world-label {
+  margin: 0 0 0.15rem;
+  color: #9dc9e7;
+  font: 0.7rem system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.titan-world .gravity-world-label {
+  color: #f0a366;
+}
+
+.gravity-world-heading h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.gravity-value {
+  color: #c3dff1;
+  font: 600 0.95rem system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.titan-world .gravity-value {
+  color: #ffd1a8;
+}
+
+.gravity-value small {
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.gravity-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.8rem;
+}
+
+.gravity-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 0.1rem 0.1rem;
+  color: var(--muted);
+  font: 0.84rem system-ui, sans-serif;
+}
+
+.gravity-readout strong {
+  color: var(--text);
+  font: 1.15rem Georgia, "Times New Roman", serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.gravity-status {
+  min-height: 1.5em;
+  margin: 1.2rem 0 0.55rem;
+  color: var(--text);
+  font: 0.9rem system-ui, sans-serif;
+  text-align: center;
+}
+
+.gravity-note {
+  max-width: 54rem;
+  margin: 0 auto;
+  color: var(--muted);
+  font: 0.78rem/1.6 system-ui, sans-serif;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .gravity-worlds {
+    grid-template-columns: 1fr;
+  }
+
+  .gravity-scene {
+    max-height: 24rem;
+  }
+}
+
 @media (max-width: 600px) {
+  .physics-page {
+    width: min(100% - 1.5rem, 38rem);
+    padding-right: 0.25rem;
+    padding-left: 0.25rem;
+  }
+
+  .physics-heading {
+    padding-top: 3rem;
+  }
+
+  .gravity-experiment {
+    padding: 0.85rem;
+  }
+
+  .gravity-experiment-heading {
+    align-items: flex-start;
+  }
+
+  .gravity-replay {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.82rem;
+  }
+
+  .gravity-world {
+    padding: 0.75rem;
+  }
+
+  .home-main {
+    width: min(100% - 2rem, 36rem);
+    padding-top: 2.5rem;
+  }
+
+  .home-hero {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-bottom: 3rem;
+  }
+
+  .home-hero-art img {
+    width: min(78vw, 19rem);
+    margin-top: -0.5rem;
+  }
+
+  .home-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .home-card {
+    min-height: 11.5rem;
+  }
+
   .globe-page {
     padding-right: 1rem;
     padding-left: 1rem;
@@ -1062,10 +1390,6 @@ canvas {
     grid-template-columns: 1fr;
   }
 
-  .saturn,
-  .titan-moon {
-    opacity: 0.28;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1073,7 +1397,6 @@ canvas {
     scroll-behavior: auto;
   }
 
-  .cloud,
   .chevron,
   [data-reveal],
   .feature-category-toggle,

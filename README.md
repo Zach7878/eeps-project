@@ -1,8 +1,8 @@
 # Voice on Titan
 
-A small HTML, CSS, and JavaScript site that records your voice and plays it back as it might sound on Titan, Saturn’s moon: **lower pitch** and **muffled**.
+A small HTML, CSS, and JavaScript site to explore Titan, Saturn’s moon. Visit the Sound page to learn how sound travels there, try the Studio to hear a **lower-pitched**, **muffled** version of your voice, explore the Physics placeholder, or rotate Titan in the Globe.
 
-The **Globe** tab features a rotatable illustration of Titan.
+The **Studio** tab lets you record your voice or play sample tracks and compare Earth and Titan. The **Physics** tab is a placeholder for an explanation of how Titan’s atmosphere affects sound. The **Globe** tab features a rotatable illustration of Titan.
 
 ## Run it
 
@@ -58,7 +58,10 @@ This is an approximation in the browser, not a full acoustic simulation.
 
 | File | Role |
 | --- | --- |
-| `index.html` | Page layout |
+| `index.html` | Home page and links to the site sections |
+| `sound.html` | Sound explainer page |
+| `studio.html` | Recording and playback studio |
+| `physics.html` | Physics explainer placeholder |
 | `globe.html` | Globe page |
 | `styles.css` | Titan-themed styling |
 | `constants.js` | Pitch, muffle, and recording length |

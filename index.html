@@ -6,174 +6,69 @@
     <title>Voice on Titan</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <body class="home-page">
     <nav class="site-nav" aria-label="Main navigation">
-      <a class="nav-link" href="index.html" aria-current="page">Sound</a>
+      <a class="nav-link" href="index.html" aria-current="page">Home</a>
+      <a class="nav-link" href="sound.html">Sound</a>
+      <a class="nav-link" href="studio.html">Studio</a>
+      <a class="nav-link" href="physics.html">Physics</a>
       <a class="nav-link" href="globe.html">Globe</a>
     </nav>
 
-    <div class="sky" aria-hidden="true">
-      <div class="haze"></div>
-      <div class="saturn"></div>
-      <div class="titan-moon"></div>
-      <div class="cloud c1"></div>
-      <div class="cloud c2"></div>
-      <div class="cloud c3"></div>
-    </div>
+    <div class="sky" aria-hidden="true"></div>
 
-    <header class="about">
-      <section class="hero">
-        <h1>How would things sound on Titan?</h1>
-        <p class="lede hero-lede">
-          Titan has a thick, nitrogen-rich atmosphere with methane, where sound travels differently than it does on Earth. Scroll to explore how these differences affect the sounds you hear, then try your own voice on Titan.
-        </p>
-      </section>
-
-      <section class="chapter" data-reveal>
-        <p class="eyebrow">The world</p>
-        <h2>Exploring Titan’s Strange Atmosphere</h2>
-        <p>
-          In 2005, the Huygens probe dropped through Titan’s haze and landed in
-          a floodplain of icy gravel. The air it fell through was mostly
-          nitrogen, with methane mixed in, at about <strong>1.45 bar</strong> (denser than Earth’s) and a surface temperature near
-          <strong>−179°C</strong>.
-        </p>
-        <p>
-          These conditions are rare: the extreme cold and dense atmosphere both affect how sound travels in Titan.
-        </p>
-        <dl class="stats">
-          <div>
-            <dt>Temperature</dt>
-            <dd>−179°C</dd>
-          </div>
-          <div>
-            <dt>Surface pressure</dt>
-            <dd>1.45 bar</dd>
-          </div>
-          <div>
-            <dt>Air</dt>
-            <dd>N<sub>2</sub> + CH<sub>4</sub></dd>
-          </div>
-        </dl>
-      </section>
-
-      <section class="chapter" data-reveal>
-        <p class="eyebrow">Speed of sound</p>
-        <h2>Sound is slower in the cold</h2>
-        <p>
-          On Earth, sound travels at about 343 meters per second. On Titan, it travels at about 194 m/s.
-        </p>
-        <div class="speed-grid">
-          <article class="speed-card earth">
-            <p class="speed-place">Earth</p>
-            <p class="speed-value">343<span>m/s</span></p>
-            <p class="speed-note">Warm nitrogen–oxygen air</p>
-          </article>
-          <article class="speed-card titan-card">
-            <p class="speed-place">Titan</p>
-            <p class="speed-value">194<span>m/s</span></p>
-            <p class="speed-note">Cold, dense nitrogen–methane</p>
-          </article>
+    <main class="home-main">
+      <header class="home-hero">
+        <div class="home-hero-copy">
+          <p class="eyebrow">A field guide to Saturn’s largest moon</p>
+          <h1><span>Titan</span></h1>
+          <p class="home-lede">
+            BRANDON YOU NEED TO FIGURE OUT A NON SLOP DESCRIPITION FOR THIS
+          </p>
         </div>
-      </section>
-
-     
-
-      <section class="chapter" data-reveal>
-        <p class="eyebrow">Instruments</p>
-        <h2>A flute falls. A violin does not.</h2>
-        <p>
-          Pitch on Titan depends on what is actually vibrating. For air column instruments like the flute, organ, and trumpet, the note is set by how fast sound
-          travels inside the tube, so on Titan it plays around
-          <strong>10 semitones lower</strong> (about 57% of Earth pitch).
-          Strings, piano, and drums are solid things (wood, metal, skin)
-          so they keep their Earth pitch. What changes is the air around them:
-          the same stroke would sound thicker, a little louder, and slightly darker.
-        </p>
-
-        <div class="instrument-grid">
-          <article class="speed-card">
-            <p class="speed-place">Air column</p>
-            <p class="speed-value">↓ pitch</p>
-            <p class="speed-note">Flute, clarinet, trumpet, organ</p>
-          </article>
-          <article class="speed-card titan-card">
-            <p class="speed-place">Solid vibrator</p>
-            <p class="speed-value">same pitch</p>
-            <p class="speed-note">Violin, guitar, piano, drums</p>
-          </article>
+        <div class="home-hero-art" aria-hidden="true">
+          <img src="homepage-titan-globe.webp" alt="" />
         </div>
-      </section>
+      </header>
 
-      <section class="chapter" data-reveal>
-        <p class="eyebrow">Tone</p>
-        <h2>Titan's Muffled Sound</h2>
-        <p>
-          Density does more than slow the wave. High frequencies scatter and
-          damp more readily in Titan’s heavy nitrogen–methane mix, so the
-          sound arrives muffled. To reproduce this, we made the sound more muffled by using audio filters that reduce high-pitched sounds and boost lower frequencies.
-        </p>
-        <div class="spectrum" id="spectrum" aria-hidden="true"></div>
-        <p class="spectrum-caption">
-          High frequencies fade first. What remains is the muffled Titan tone.
-        </p>
-      </section>
-
-      <section class="chapter caveat" data-reveal>
-        <p class="eyebrow">Limitations</p>
-        <h2>An Approximation of Titan</h2>
-        <p>
-          This is a simplified model of how sound might behave on Titan. The actual sound would depend on factors like wind, temperature, and the atmosphere’s composition. Our browser studio uses pitch shifts and audio filters to demonstrate some of these effects, but it cannot reproduce Titan’s atmosphere perfectly.
-        </p>
-      </section>
-    </header>
-
-    <main class="panel" id="lab">
-      <p class="eyebrow">Studio</p>
-      <h2 class="studio-title">Record, then compare Earth and Titan</h2>
-      <p class="lede">
-        Record your voice, or play a sample. Mixed tracks (orchestra, pop)
-        use the same pitch and muffle as your voice. The flute drops further;
-        the violins keep their pitch.
-      </p>
-
-      <div class="viz">
-        <canvas id="wave" width="640" height="120" aria-hidden="true"></canvas>
-        <p id="status" class="status">Ready when you are.</p>
-      </div>
-
-      <div class="controls">
-        <button id="recordBtn" type="button" class="btn primary">
-          Record
-        </button>
-        <button id="playEarthBtn" type="button" class="btn" disabled>
-          Play on Earth
-        </button>
-        <button id="playTitanBtn" type="button" class="btn titan" disabled>
-          Play on Titan
-        </button>
-        <button id="stopBtn" type="button" class="btn ghost" disabled>
-          Stop
-        </button>
-      </div>
-
-      <section class="sample">
-        <h2>Sample tracks</h2>
-        <p class="sample-name">
-          Pause and stop apply to whichever track is playing.
-        </p>
-        <div id="sampleList" class="sample-list"></div>
-        <div class="controls">
-          <button id="pauseSampleBtn" type="button" class="btn ghost" disabled>
-            Pause
-          </button>
+      <section class="home-explore" aria-labelledby="explore-title">
+        <div class="home-section-heading">
+          <p class="eyebrow">Choose your destination</p>
+          <h2 id="explore-title">Explore Titan</h2>
+        </div>
+        <div class="home-cards">
+          <a class="home-card" href="sound.html">
+            <span class="home-card-title">Sound</span>
+            <span class="home-card-description">
+              Learn how Titan’s cold, dense atmosphere changes the sounds we
+              hear.
+            </span>
+            <span class="home-card-link">Explore the sound <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="home-card" href="studio.html">
+            <span class="home-card-title">Studio</span>
+            <span class="home-card-description">
+              Record your voice or play a sample, then compare Earth and Titan.
+            </span>
+            <span class="home-card-link">Open the studio <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="home-card" href="physics.html">
+            <span class="home-card-title">Physics</span>
+            <span class="home-card-description">
+              A closer look at the science behind sound in Titan’s atmosphere.
+            </span>
+            <span class="home-card-link">Explore the physics <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="home-card" href="globe.html">
+            <span class="home-card-title">Globe</span>
+            <span class="home-card-description">
+              Spin Titan and discover the seas, lakes, and landscapes on its
+              surface.
+            </span>
+            <span class="home-card-link">Visit the globe <span aria-hidden="true">→</span></span>
+          </a>
         </div>
       </section>
     </main>
-
-    <script src="constants.js"></script>
-    <script src="about.js"></script>
-    <script src="app.js"></script>
   </body>
 </html>
