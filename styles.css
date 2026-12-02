@@ -1409,3 +1409,53 @@ canvas {
     transform: none;
   }
 }
+
+/* ---- Physics experiments 02 & 03 ---- */
+.gravity-experiment + .gravity-experiment {
+  margin-top: 3rem;
+}
+
+.sim-control {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0 1.25rem;
+  flex-wrap: wrap;
+}
+
+.sim-control label {
+  font-weight: 600;
+}
+
+.sim-control input[type="range"] {
+  flex: 1 1 220px;
+  max-width: 420px;
+  accent-color: #f3a75d;
+  cursor: pointer;
+}
+
+.sim-control output {
+  min-width: 3ch;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #f3a75d;
+}
+
+.sim-readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.5rem;
+}
+
+.sim-readouts .gravity-readout strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.sim-clock {
+  margin: 0.5rem 0;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.8;
+  min-height: 1.2em;
+}

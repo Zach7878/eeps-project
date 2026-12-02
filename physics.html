@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -136,7 +137,134 @@
           tall. Air resistance is not included.
         </p>
       </section>
+
+      <!-- Experiment 02: football throw -->
+      <section class="gravity-experiment" id="throw-experiment" aria-labelledby="throw-title">
+        <div class="gravity-experiment-heading">
+          <div>
+            <p class="eyebrow">Gravity experiment 02</p>
+            <h2 id="throw-title">Throwing a football on Titan</h2>
+          </div>
+          <button class="btn primary gravity-replay" id="throwReplay" type="button">
+            Throw again
+          </button>
+        </div>
+        <p class="physics-intro">
+          Same quarterback, same 60&nbsp;mph throw. Titan's weak gravity lets the
+          ball hang in the air much longer, but its thick air slows it down hard.
+          Pick an angle and see which one wins.
+        </p>
+
+        <div class="sim-control">
+          <label for="throwAngle">Throw angle</label>
+          <input id="throwAngle" type="range" min="0" max="90" step="1" value="45" />
+          <output id="throwAngleValue" for="throwAngle">45°</output>
+        </div>
+
+        <div class="gravity-worlds">
+          <article class="gravity-world earth-world" aria-labelledby="earth-throw-title">
+            <div class="gravity-world-heading">
+              <div>
+                <p class="gravity-world-label">Earth</p>
+                <h3 id="earth-throw-title">Thin air</h3>
+              </div>
+              <span class="gravity-value">1.2 <small>kg/m³ air</small></span>
+            </div>
+            <svg class="gravity-scene" id="earth-throw-scene" viewBox="0 0 420 300" role="img" aria-label="Football thrown on an Earth football field"></svg>
+            <div class="sim-readouts">
+              <div class="gravity-readout"><span>Distance</span><strong id="earth-throw-distance">–</strong></div>
+              <div class="gravity-readout"><span>Peak height</span><strong id="earth-throw-peak">–</strong></div>
+              <div class="gravity-readout"><span>Hang time</span><strong id="earth-throw-time">–</strong></div>
+            </div>
+          </article>
+
+          <article class="gravity-world titan-world" aria-labelledby="titan-throw-title">
+            <div class="gravity-world-heading">
+              <div>
+                <p class="gravity-world-label">Titan</p>
+                <h3 id="titan-throw-title">Thick air</h3>
+              </div>
+              <span class="gravity-value">5.3 <small>kg/m³ air</small></span>
+            </div>
+            <svg class="gravity-scene" id="titan-throw-scene" viewBox="0 0 420 300" role="img" aria-label="Football thrown on a football field on Titan"></svg>
+            <div class="sim-readouts">
+              <div class="gravity-readout"><span>Distance</span><strong id="titan-throw-distance">–</strong></div>
+              <div class="gravity-readout"><span>Peak height</span><strong id="titan-throw-peak">–</strong></div>
+              <div class="gravity-readout"><span>Hang time</span><strong id="titan-throw-time">–</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <p class="gravity-status" id="throwStatus" aria-live="polite"></p>
+        <p class="gravity-note">
+          Thrown from the goal line at 60&nbsp;mph (26.8&nbsp;m/s), released 2&nbsp;m
+          up. Both fields use the same scale, so the arcs are true to shape. Air
+          resistance is included: a 0.41&nbsp;kg ball in a tight spiral (drag
+          coefficient 0.15). The goalpost and quarterback are drawn to scale.
+        </p>
+      </section>
+
+      <!-- Experiment 03: Huygens parachute drop -->
+      <section class="gravity-experiment" id="parachute-experiment" aria-labelledby="parachute-title">
+        <div class="gravity-experiment-heading">
+          <div>
+            <p class="eyebrow">Gravity experiment 03</p>
+            <h2 id="parachute-title">Parachuting the Huygens probe</h2>
+          </div>
+          <button class="btn primary gravity-replay" id="parachuteReplay" type="button">
+            Drop again
+          </button>
+        </div>
+        <p class="physics-intro">
+          In 2005 the Huygens probe parachuted onto Titan's surface. Here's its
+          last kilometer, next to the same probe and parachute falling through
+          Earth's air.
+        </p>
+
+        <div class="gravity-worlds">
+          <article class="gravity-world earth-world" aria-labelledby="earth-parachute-title">
+            <div class="gravity-world-heading">
+              <div>
+                <p class="gravity-world-label">Earth</p>
+                <h3 id="earth-parachute-title">Hard landing</h3>
+              </div>
+              <span class="gravity-value">9.81 <small>m/s²</small></span>
+            </div>
+            <svg class="gravity-scene" id="earth-parachute-scene" viewBox="0 0 420 320" role="img" aria-label="Huygens probe parachuting through Earth's atmosphere"></svg>
+            <p class="sim-clock" id="earth-parachute-clock" aria-hidden="true"></p>
+            <div class="sim-readouts">
+              <div class="gravity-readout"><span>Time to land</span><strong id="earth-parachute-time">–</strong></div>
+              <div class="gravity-readout"><span>Landing speed</span><strong id="earth-parachute-speed">–</strong></div>
+            </div>
+          </article>
+
+          <article class="gravity-world titan-world" aria-labelledby="titan-parachute-title">
+            <div class="gravity-world-heading">
+              <div>
+                <p class="gravity-world-label">Titan</p>
+                <h3 id="titan-parachute-title">Soft landing</h3>
+              </div>
+              <span class="gravity-value">1.35 <small>m/s²</small></span>
+            </div>
+            <svg class="gravity-scene" id="titan-parachute-scene" viewBox="0 0 420 320" role="img" aria-label="Huygens probe parachuting through Titan's atmosphere"></svg>
+            <p class="sim-clock" id="titan-parachute-clock" aria-hidden="true"></p>
+            <div class="sim-readouts">
+              <div class="gravity-readout"><span>Time to land</span><strong id="titan-parachute-time">–</strong></div>
+              <div class="gravity-readout"><span>Landing speed</span><strong id="titan-parachute-speed">–</strong></div>
+            </div>
+          </article>
+        </div>
+
+        <p class="gravity-status" id="parachuteStatus" aria-live="polite"></p>
+        <p class="gravity-note">
+          Both probes start at rest 1,000&nbsp;m up, with Huygens' 3&nbsp;m
+          stabilizer parachute already open. The probe weighs about 200&nbsp;kg.
+          Air density is held at each world's surface value. The probe is drawn
+          larger than scale so you can see it.
+        </p>
+      </section>
     </main>
     <script src="physics.js"></script>
+    <script src="physics-sims.js"></script>
   </body>
 </html>
