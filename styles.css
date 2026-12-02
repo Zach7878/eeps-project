@@ -1459,3 +1459,7 @@ canvas {
   opacity: 0.8;
   min-height: 1.2em;
 }
+
+#parachute-experiment .physics-intro {
+  margin-bottom: 1.5em;
+}
